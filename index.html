@@ -3248,7 +3248,7 @@ function renderDashboardContent(b, animate) {
     </div>`).join('');
 
   const daysWithEntries = [...b.periodDates].filter(k => data[k] && dayTotal(data[k]) > 0);
-  const top5 = daysWithEntries.sort((a, c) => dayTotal(data[c]) - dayTotal(data[a])).slice(0, 5);
+  const top5 = daysWithEntries.sort((a, c) => dayTotal(data[c]) - dayTotal(data[a])).slice(0, 3);
   const top5Html = top5.length ? top5.map(k => {
     const e = data[k];
     return `
