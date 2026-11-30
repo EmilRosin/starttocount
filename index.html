@@ -2862,7 +2862,13 @@ function renderTrackerContent() {
     if (k.startsWith(monthPrefix)) monthTotal += t;
     if (weekKeyOf(k) === weekKey) weekTotal += t;
   });
-  const avg = dayCount ? Math.round(allTotal / dayCount) : 0;
+  // Ø pro Kalendertag im laufenden Jahr: freie Tage zählen mit 0 € (Start = 1.1. bzw. erster Eintrag des Jahres)
+  const yNow = new Date(), yPrefix = String(yNow.getFullYear()) + '-';
+  const yKeys = keys.filter(k => k.startsWith(yPrefix)).sort();
+  let yTotal = 0; yKeys.forEach(k => { yTotal += dayTotal(data[k]); });
+  const yStart = yKeys.length ? new Date(yKeys[0] + 'T00:00:00') : yNow;
+  const yDays = Math.max(1, Math.floor((new Date(yNow.getFullYear(), yNow.getMonth(), yNow.getDate()) - yStart) / 86400000) + 1);
+  const avg = yKeys.length ? Math.round(yTotal / yDays) : 0;
 
   let rowsHtml = '';
   if (keys.length === 0) {
@@ -2972,7 +2978,7 @@ function renderTrackerContent() {
     <div class="stats">
       <div class="card stat"><div class="stat-value">${fmtEuro(weekTotal)}</div><div class="stat-label">Woche</div></div>
       <div class="card stat"><div class="stat-value">${fmtEuro(monthTotal)}</div><div class="stat-label">Monat</div></div>
-      <div class="card stat"><div class="stat-value">${fmtEuro(avg)}</div><div class="stat-label">Ø / Tag</div></div>
+      <div class="card stat"><div class="stat-value">${fmtEuro(avg)}</div><div class="stat-label">Ø / Tag (Jahr)</div></div>
     </div>
 
     <div class="section-title">Verlauf</div>
