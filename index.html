@@ -266,34 +266,48 @@
   .dg-num b { font-size:26px; color:var(--text); }
   .dg-card.done { border-color:var(--green); }
   .dg-card.done .mp-bar i { background:var(--green); }
-  .ko-page { display:flex; flex-direction:column; gap:16px; }
-  .ko-grid { display:grid; grid-template-columns:1fr; gap:16px; }
-  @media (min-width:900px) { .ko-grid { grid-template-columns:1fr 1fr; } }
+  .ko-page { display:flex; flex-direction:column; gap:12px; max-width:720px; margin:0 auto; }
   .ko-card { padding:18px 20px; }
-  .ko-h { font-weight:700; font-size:15px; margin-bottom:10px; }
-  .ko-h em { font-style:normal; font-weight:500; font-size:12px; color:var(--text-dim); }
   .ko-sub { font-size:13px; color:var(--text-dim); margin:2px 0 12px; }
   .ko-lbl { font-size:12px; font-weight:700; color:var(--text-dim); text-transform:uppercase; letter-spacing:.04em; }
-  .ko-hero { padding:22px 24px; text-align:center; border:2px solid var(--green); }
+  .ko-hero { padding:24px 20px 18px; text-align:center; border:2px solid var(--green); }
   .ko-hero.neg { border-color:var(--danger); }
-  .ko-bal { font-size:46px; font-weight:800; line-height:1.1; margin:6px 0; color:var(--green); }
+  .ko-bal { font-size:52px; font-weight:800; line-height:1.05; margin:6px 0 4px; color:var(--green); letter-spacing:-.02em; }
   .ko-hero.neg .ko-bal { color:var(--danger); }
-  .ko-today { margin:14px auto 8px; max-width:420px; text-align:left; }
-  .ko-today > div, .ko-row { display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:5px 0; }
-  .ko-today .sum, .ko-row.sum { border-top:1px solid var(--border); margin-top:4px; padding-top:8px; font-weight:700; }
+  .ko-status { font-size:14px; color:var(--text-dim); margin-bottom:16px; }
+  .ko-tiles { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .ko-tile { background:var(--toggle-bg); border-radius:14px; padding:10px 6px; display:flex; flex-direction:column; gap:4px; }
+  .ko-tile span { font-size:11px; color:var(--text-dim); font-weight:600; }
+  .ko-tile b { font-size:16px; }
+  .ko-tile.warn b { color:#d97706; } .ko-tile.ok b { color:var(--green); }
+  .ko-seg { display:inline-flex; margin-top:16px; background:var(--toggle-bg); border-radius:99px; padding:3px; }
+  .ko-seg button { border:none; background:none; font:inherit; font-size:12px; font-weight:600; color:var(--text-dim); padding:6px 14px; border-radius:99px; cursor:pointer; }
+  .ko-seg button.on { background:var(--card); color:var(--text); box-shadow:0 1px 3px rgba(0,0,0,.12); }
+  .ko-acc { background:var(--card); border:1px solid var(--border); border-radius:16px; overflow:hidden; }
+  .ko-acc summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; gap:10px; padding:16px 18px; }
+  .ko-acc summary::-webkit-details-marker { display:none; }
+  .ko-acc summary::after { content:'›'; font-size:20px; color:var(--text-dim); transition:transform .2s; margin-left:2px; }
+  .ko-acc[open] summary::after { transform:rotate(90deg); }
+  .ko-acc-t { font-weight:700; font-size:15px; color:var(--text); }
+  .ko-acc-s { margin-left:auto; font-size:13px; color:var(--text-dim); text-align:right; }
+  .ko-acc-b { padding:2px 18px 18px; border-top:1px solid var(--border); padding-top:12px; }
+  .ko-row { display:flex; justify-content:space-between; gap:12px; font-size:14px; padding:6px 0; }
+  .ko-row.sum { border-top:1px solid var(--border); margin-top:4px; padding-top:9px; font-weight:700; }
   .ko-row.dim { color:var(--text-dim); font-size:12px; }
   .ko-row span { color:var(--text-dim); }
   .ko-row b { text-align:right; }
   .ko-note { font-size:13px; padding:10px 12px; border-radius:12px; background:var(--toggle-bg); margin-top:10px; }
   .ko-page .pos { color:var(--green); } .ko-page .neg { color:var(--danger); }
-  .ko-mile { margin-bottom:8px; }
-  .ko-chart { width:100%; height:130px; display:block; margin-bottom:10px; }
+  .ko-mile { margin-bottom:6px; }
+  .ko-chart { width:100%; height:120px; display:block; margin-bottom:10px; }
   .ko-th, .ko-tr { display:grid; grid-template-columns:1.1fr 1fr 1fr 1.1fr; gap:6px; font-size:13px; padding:5px 0; text-align:right; }
   .ko-th { font-size:11px; font-weight:700; color:var(--text-dim); text-transform:uppercase; border-bottom:1px solid var(--border); }
   .ko-th span:first-child, .ko-tr span:first-child { text-align:left; }
   .ko-tr.off span:first-child { color:var(--text-dim); }
   .ko-items { margin:6px 0 12px; }
   .ko-item { display:grid; grid-template-columns:1fr 1fr auto; gap:8px; align-items:center; margin-bottom:8px; }
+  .ko-acc .tm-btn { margin-top:10px; }
+  @media (max-width:420px) { .ko-bal { font-size:44px; } .ko-tile b { font-size:15px; } .ko-acc-s { font-size:12px; } }
   .ag-prog { margin:2px 0 10px; font-size:12px; font-weight:700; color:var(--text-dim); }
   .ag-bar { height:6px; border-radius:99px; background:var(--toggle-bg); margin-top:6px; overflow:hidden; }
   .ag-bar i { display:block; height:100%; background:var(--blue); border-radius:99px; transition:width .25s; }
@@ -4032,13 +4046,13 @@ let lastRenderedPage = null;
 
 // ---- Tageskonto: jeder Tag kostet Geld (Fixkosten + Alltag), Verdienst wird draufgerechnet ----
 // Kontostand = Startsaldo + Netto-Verdienst aller Tage seit Start + Buchungen − Tageskosten × Tage (heute inklusive).
-let ko = { edit: false, f: null, bk: { label: '', amount: '', date: '' } };
+let ko = { edit: false, open: {}, f: null, bk: { label: '', amount: '', date: '' } };
 function kontoCfg() {
   const c = settings.konto;
   return c ? c : null;
 }
 function kontoDefaults() {
-  return { start: todayKey(), startSaldo: '0', fixMonat: settings.fixkosten ? String(Math.round(settings.fixkosten * 2)) : '', items: [{ n: 'Sprit', a: '' }, { n: 'Essen', a: '' }, { n: 'Getränke', a: '' }], arbeitstage: '220', reserveMonate: '6', minZiel: '', buchungen: [] };
+  return { start: todayKey(), startSaldo: '0', fixMonat: settings.fixkosten ? String(Math.round(settings.fixkosten * 2)) : '', items: [{ n: 'Sprit', a: '' }, { n: 'Essen', a: '' }, { n: 'Getränke', a: '' }], arbeitstage: '220', reserveMonate: '6', minZiel: '', modus: 'geschrieben', buchungen: [] };
 }
 function kontoDailyParts(c) {
   const fix = (parseNum(c.fixMonat) || 0) * 12 / 365;
@@ -4052,8 +4066,22 @@ function kontoDayNet(key) {
   const b = dayTotal(e) * (1 - stornoAufschlagPct() / 100);
   return abrNet(b);
 }
+// Ausgezahlt-Modus: Netto jeder Abrechnung zählt am (frühesten) Auszahlungstag ihres Schreibzeitraums
+function kontoPayoutMap() {
+  const m = {};
+  settlements.forEach(x => {
+    const mm = /^(\d{4})-(\d{2})-([AB])$/.exec(x.windowId || '');
+    if (!mm) return;
+    const day = new Date(+mm[1], +mm[2] - 1, mm[3] === 'A' ? 1 : 16);
+    const w = payoutWindowOf(todayKey(day));
+    const key = todayKey(w.auszahlStart);
+    m[key] = (m[key] || 0) + abrNet(x.betrag || 0);
+  });
+  return m;
+}
 function kontoRows(c) {
   c = c || kontoCfg(); if (!c) return [];
+  const payout = c.modus === 'ausgezahlt' ? kontoPayoutMap() : null;
   const cost = kontoDailyParts(c).total;
   const rows = [];
   let bal = parseNum(c.startSaldo) || 0;
@@ -4063,10 +4091,10 @@ function kontoRows(c) {
   (c.buchungen || []).forEach(b => { bk[b.date] = (bk[b.date] || 0) + (b.amount || 0); });
   for (let d = new Date(start), i = 0; d <= end && i < 3700; d.setDate(d.getDate() + 1), i++) {
     const key = todayKey(d);
-    const net = kontoDayNet(key), buch = bk[key] || 0;
+    const net = payout ? (payout[key] || 0) : kontoDayNet(key), buch = bk[key] || 0;
     const delta = net - cost + buch;
     bal += delta;
-    rows.push({ key, net, cost, buch, delta, bal, worked: !!data[key] && dayTotal(data[key]) !== 0 });
+    rows.push({ key, net, cost, buch, delta, bal, worked: payout ? net > 0 : !!data[key] && dayTotal(data[key]) !== 0 });
   }
   return rows;
 }
@@ -4078,10 +4106,11 @@ function kontoBruttoFor(net) {
 function kFmt(v) { return (v > 0.005 ? '+' : v < -0.005 ? '−' : '') + fmtEuro(Math.abs(v)); }
 function kontoSetup() {
   const c = kontoCfg();
-  ko.f = JSON.parse(JSON.stringify(c ? { start: c.start, startSaldo: c.startSaldo, fixMonat: c.fixMonat, items: c.items, arbeitstage: c.arbeitstage, reserveMonate: c.reserveMonate, minZiel: c.minZiel, buchungen: c.buchungen || [] } : kontoDefaults()));
+  ko.f = JSON.parse(JSON.stringify(c ? { start: c.start, startSaldo: c.startSaldo, fixMonat: c.fixMonat, items: c.items, arbeitstage: c.arbeitstage, reserveMonate: c.reserveMonate, minZiel: c.minZiel, modus: c.modus || 'geschrieben', buchungen: c.buchungen || [] } : kontoDefaults()));
   ko.edit = true; render();
 }
 function kontoSet(k, v) { ko.f[k] = v; }
+function kontoModus(m) { const c = kontoCfg(); if (!c) return; c.modus = m; saveData(); render(); }
 function kontoItem(i, k, v) { ko.f.items[i][k] = v; }
 function kontoAddItem() { ko.f.items.push({ n: '', a: '' }); render(); }
 function kontoDelItem(i) { ko.f.items.splice(i, 1); render(); }
@@ -4140,6 +4169,9 @@ function renderKontoForm() {
     ${inp('minZiel', 'Eigenes Mindestziel pro Arbeitstag (optional)', '€', 'z. B. 350')}
     <div class="ob-actions">${kontoCfg() ? '<button type="button" class="ob-btn secondary" onclick="kontoCancel()">Abbrechen</button>' : ''}<button type="button" class="ob-btn" onclick="kontoSave()">Speichern</button></div></div>`;
 }
+function kontoAcc(id, icon, title, summary, body) {
+  return `<details class="ko-acc" ${ko.open[id] ? 'open' : ''} ontoggle="ko.open['${id}']=this.open"><summary><span class="ko-acc-t">${icon} ${title}</span><span class="ko-acc-s">${summary}</span></summary><div class="ko-acc-b">${body}</div></details>`;
+}
 function renderKontoContent() {
   if (ko.edit || !kontoCfg()) {
     if (!ko.f) ko.f = kontoDefaults();
@@ -4148,66 +4180,58 @@ function renderKontoContent() {
   const c = kontoCfg();
   const parts = kontoDailyParts(c);
   const rows = kontoRows(c);
-  const today = rows[rows.length - 1] || { bal: parseNum(c.startSaldo) || 0, net: 0, cost: parts.total, delta: -parts.total };
+  const today = rows[rows.length - 1] || { bal: parseNum(c.startSaldo) || 0, net: 0, cost: parts.total, delta: -parts.total, buch: 0 };
   const bal = today.bal;
   const fixM = parseNum(c.fixMonat) || parts.total * 30;
-  const monthCost = parts.total * 365 / 12;
-  // Reichweite
   const runway = parts.total > 0 ? Math.floor(bal / parts.total) : 0;
-  // heute noch nötig
-  const gapNet = Math.max(0, -today.delta + (today.buch || 0) * 0);
+  const gapNet = Math.max(0, -today.delta);
   const needBrutto = kontoBruttoFor(gapNet);
-  // Meilensteine
   const miles = [1, 3, 6, 12].map(m => ({ m, v: m * fixM }));
   const resM = Math.max(1, parseNum(c.reserveMonate) || 6);
   if (!miles.some(x => x.m === resM)) { miles.push({ m: resM, v: resM * fixM }); miles.sort((a, b) => a.m - b.m); }
-  // Ziel pro Arbeitstag
   const days = Math.max(1, parseNum(c.arbeitstage) || 220);
-  const lebNet = parts.total * 365 / days;
-  const resNet = (resM * fixM) / days;
+  const lebNet = parts.total * 365 / days, resNet = (resM * fixM) / days;
   const lebB = kontoBruttoFor(lebNet), resB = kontoBruttoFor(resNet);
   const minZ = parseNum(c.minZiel) || 0;
-  const worked = rows.filter(r => r.worked).length;
+  const workedRows = rows.filter(r => r.worked);
   const last14 = rows.slice(-14).reverse();
+  const l14 = rows.slice(-14).reduce((t, r) => t + r.delta, 0);
   const bkList = (c.buchungen || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const reached = miles.filter(x => bal >= x.v).length;
+  const row = (l, v, cls) => `<div class="ko-row ${cls || ''}"><span>${l}</span><b>${v}</b></div>`;
+  const modus = c.modus === 'ausgezahlt' ? 'ausgezahlt' : 'geschrieben';
   return `<div class="ko-page">
     <div class="card ko-hero ${bal >= 0 ? 'pos' : 'neg'}">
       <div class="ko-lbl">Kontostand heute</div>
       <div class="ko-bal">${kFmt(bal)}</div>
-      <div class="ko-sub">${bal >= 0 ? (parts.total > 0 ? '✅ Im Plus – Reichweite ' + runway + ' Tage ohne Arbeit' : 'Trage deine Kosten ein') : '⚠️ Im Minus – verdiene das Konto wieder ins Plus'}</div>
-      <div class="ko-today">
-        <div><span>Heute verdient (netto)</span><b class="pos">+ ${fmtEuro(today.net)}</b></div>
-        <div><span>Tageskosten (heute gebucht)</span><b class="neg">− ${fmtEuro(parts.total)}</b></div>
-        <div class="sum"><span>Heute bisher</span><b class="${today.delta >= 0 ? 'pos' : 'neg'}">${kFmt(today.delta - (today.buch || 0))}</b></div>
+      <div class="ko-status">${bal >= 0 ? (parts.total > 0 ? '✅ Im Plus · reicht ' + runway + ' Tage ohne Arbeit' : 'Trage deine Kosten ein') : '⚠️ Im Minus – hol dir das Konto zurück ins Plus'}</div>
+      <div class="ko-tiles">
+        <div class="ko-tile"><span>Heute verdient</span><b class="pos">+${fmtEuro(today.net)}</b></div>
+        <div class="ko-tile"><span>Tageskosten</span><b class="neg">−${fmtEuro(parts.total)}</b></div>
+        <div class="ko-tile ${gapNet > 0.005 ? 'warn' : 'ok'}"><span>${gapNet > 0.005 ? 'Heute noch nötig' : 'Tag gedeckt'}</span><b>${gapNet > 0.005 ? fmtEuro(needBrutto) : '🎉'}</b></div>
       </div>
-      <div class="ko-note">${gapNet > 0.005 ? '📌 Heute brauchst du noch ca. <b>' + fmtEuro(needBrutto) + '</b> Umsatz, damit der Tag nicht ins Minus geht.' : '🎉 Der Tag ist gedeckt – alles Weitere füllt dein Konto.'}</div>
+      <div class="ko-seg" title="Wann zählt dein Verdienst?"><button type="button" class="${modus === 'geschrieben' ? 'on' : ''}" onclick="kontoModus('geschrieben')">Sobald geschrieben</button><button type="button" class="${modus === 'ausgezahlt' ? 'on' : ''}" onclick="kontoModus('ausgezahlt')">Erst bei Auszahlung</button></div>
     </div>
-    <div class="ko-grid">
-    <div class="card ko-card"><div class="ko-h">Meine Tageskosten</div>
-      <div class="ko-row"><span>🏠 Fixkosten (${fmtEuro(parseNum(c.fixMonat) || 0)} ÷ Tage im Jahr)</span><b>${fmtEuro(parts.fix)}</b></div>
-      ${parts.items.map(x => `<div class="ko-row"><span>${escapeHtml(x.n)}</span><b>${fmtEuro(x.a)}</b></div>`).join('')}
-      <div class="ko-row sum"><span>Gesamt pro Tag</span><b>${fmtEuro(parts.total)}</b></div>
-      <div class="ko-row dim"><span>pro Woche · pro Monat · pro Jahr</span><b>${fmtEuro(parts.total * 7)} · ${fmtEuro(monthCost)} · ${fmtEuro(parts.total * 365)}</b></div>
-      <button type="button" class="tm-btn" onclick="kontoSetup()">Einstellungen ändern</button></div>
-    <div class="card ko-card"><div class="ko-h">Mein Verdienstziel pro Arbeitstag <em>(${days} Tage/Jahr)</em></div>
-      <div class="ko-row"><span>Lebenshaltung decken</span><b>${fmtEuro(lebNet)} netto · ${fmtEuro(lebB)} Umsatz</b></div>
-      <div class="ko-row"><span>${resM}-Monats-Reserve aufbauen</span><b>${fmtEuro(resNet)} netto · ${fmtEuro(resB)} Umsatz</b></div>
-      <div class="ko-row sum"><span>Gesamtziel</span><b>${fmtEuro(lebNet + resNet)} netto · ${fmtEuro(lebB + resB)} Umsatz</b></div>
-      ${minZ > 0 ? `<div class="ko-row"><span>Mein Mindestziel</span><b>${fmtEuro(minZ)} Umsatz</b></div>` : ''}
-      <div class="ko-row dim"><span>Ø pro Arbeitstag bisher (netto)</span><b>${worked ? fmtEuro(rows.reduce((t, r) => t + r.net, 0) / worked) : '–'}</b></div></div>
-    </div>
-    <div class="card ko-card"><div class="ko-h">Meine Reserve</div>
-      ${miles.map(x => { const pct = Math.max(0, Math.min(100, Math.round(bal / x.v * 100))); return `<div class="ko-mile ${bal >= x.v ? 'ok' : ''}"><div class="ko-row"><span>${x.m} ${x.m === 1 ? 'Monat' : 'Monate'} Fixkosten${x.m === resM ? ' 🎯' : ''}</span><b>${fmtEuro(x.v)} ${bal >= x.v ? '✅' : ''}</b></div><div class="mp-bar"><i style="width:${pct}%"></i></div></div>`; }).join('')}
-      <div class="ko-note">${bal >= fixM ? '💪 Du bist finanziell einen Monat voraus.' : 'Ziel: einen Monat voraus sein – es fehlen ' + fmtEuro(fixM - bal) + '.'}</div></div>
-    <div class="card ko-card"><div class="ko-h">Kontoverlauf <em>(letzte ${Math.min(45, rows.length)} Tage)</em></div>
-      ${kontoChartSvg(rows)}
-      <div class="ko-table"><div class="ko-th"><span>Tag</span><span>Verdient</span><span>Kosten</span><span>Konto</span></div>
-      ${last14.map(r => `<div class="ko-tr ${r.worked ? '' : 'off'}"><span>${new Date(r.key + 'T00:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })}</span><span class="pos">${r.net > 0.005 ? '+' + fmtEuro(r.net) : '–'}${r.buch ? ' ' + kFmt(r.buch) : ''}</span><span class="neg">−${fmtEuro(r.cost)}</span><b class="${r.bal >= 0 ? 'pos' : 'neg'}">${kFmt(r.bal)}</b></div>`).join('')}</div></div>
-    <div class="card ko-card"><div class="ko-h">Einzahlung / Ausgabe buchen <em>(optional)</em></div>
-      <p class="ko-sub">Für Sonderfälle: Bonus, Sondereinnahme oder eine große Ausgabe, die nicht in den Tageskosten steckt.</p>
+    ${kontoAcc('ziel', '🎯', 'Mein Ziel pro Arbeitstag', fmtEuro(lebB + resB) + ' Umsatz',
+      row('Lebenshaltung decken', fmtEuro(lebNet) + ' netto · ' + fmtEuro(lebB) + ' Umsatz') + row(resM + '-Monats-Reserve aufbauen', fmtEuro(resNet) + ' netto · ' + fmtEuro(resB) + ' Umsatz') +
+      row('Gesamtziel (' + days + ' Arbeitstage/Jahr)', fmtEuro(lebNet + resNet) + ' netto · ' + fmtEuro(lebB + resB) + ' Umsatz', 'sum') +
+      (minZ > 0 ? row('Mein Mindestziel', fmtEuro(minZ) + ' Umsatz') : '') +
+      row('Ø pro Arbeitstag bisher (netto)', workedRows.length ? fmtEuro(workedRows.reduce((t, r) => t + r.net, 0) / workedRows.length) : '–', 'dim'))}
+    ${kontoAcc('reserve', '🏦', 'Meine Reserve', reached + ' von ' + miles.length + ' Zielen erreicht',
+      miles.map(x => { const pct = Math.max(0, Math.min(100, Math.round(bal / x.v * 100))); return `<div class="ko-mile">${row(x.m + (x.m === 1 ? ' Monat' : ' Monate') + ' Fixkosten' + (x.m === resM ? ' 🎯' : ''), fmtEuro(x.v) + (bal >= x.v ? ' ✅' : ''))}<div class="mp-bar"><i style="width:${pct}%"></i></div></div>`; }).join('') +
+      `<div class="ko-note">${bal >= fixM ? '💪 Du bist finanziell einen Monat voraus.' : 'Bis „einen Monat voraus“ fehlen noch ' + fmtEuro(fixM - bal) + '.'}</div>`)}
+    ${kontoAcc('verlauf', '📈', 'Kontoverlauf', 'letzte 14 Tage ' + kFmt(l14),
+      kontoChartSvg(rows) + `<div class="ko-table"><div class="ko-th"><span>Tag</span><span>Verdient</span><span>Kosten</span><span>Konto</span></div>` +
+      last14.map(r => `<div class="ko-tr ${r.worked ? '' : 'off'}"><span>${new Date(r.key + 'T00:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })}</span><span class="pos">${r.net > 0.005 ? '+' + fmtEuro(r.net) : '–'}${r.buch ? ' ' + kFmt(r.buch) : ''}</span><span class="neg">−${fmtEuro(r.cost)}</span><b class="${r.bal >= 0 ? 'pos' : 'neg'}">${kFmt(r.bal)}</b></div>`).join('') + '</div>')}
+    ${kontoAcc('kosten', '🏠', 'Meine Tageskosten', fmtEuro(parts.total) + ' pro Tag',
+      row('Fixkosten (' + fmtEuro(parseNum(c.fixMonat) || 0) + ' ÷ Tage im Jahr)', fmtEuro(parts.fix)) + parts.items.map(x => row(escapeHtml(x.n), fmtEuro(x.a))).join('') +
+      row('Gesamt pro Tag', fmtEuro(parts.total), 'sum') + row('Woche · Monat · Jahr', fmtEuro(parts.total * 7) + ' · ' + fmtEuro(parts.total * 365 / 12) + ' · ' + fmtEuro(parts.total * 365), 'dim') +
+      '<button type="button" class="tm-btn" onclick="kontoSetup()">Einstellungen ändern</button>')}
+    ${kontoAcc('buchen', '➕', 'Einzahlung / Ausgabe buchen', bkList.length ? bkList.length + ' Buchung' + (bkList.length > 1 ? 'en' : '') : 'optional',
+      `<p class="ko-sub">Für Sonderfälle: Bonus, Sondereinnahme oder große Ausgabe, die nicht in den Tageskosten steckt.</p>
       <div class="ko-item"><input class="ob-input" type="text" placeholder="Bezeichnung" value="${escapeHtml(ko.bk.label)}" oninput="kontoBkSet('label',this.value)"><div class="ob-input-wrap"><input class="ob-input" type="text" inputmode="decimal" placeholder="Betrag" value="${escapeHtml(ko.bk.amount)}" oninput="kontoBkSet('amount',this.value)"><span class="ob-unit">€</span></div></div>
-      <div class="ob-actions"><button type="button" class="ob-btn secondary" onclick="kontoAddBooking(-1)">− Ausgabe</button><button type="button" class="ob-btn" onclick="kontoAddBooking(1)">+ Einzahlung</button></div>
-      ${bkList.map(b => `<div class="ko-row"><span>${new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE')} · ${escapeHtml(b.label)}</span><b class="${b.amount >= 0 ? 'pos' : 'neg'}">${kFmt(b.amount)} <button class="del-btn" onclick="kontoDelBooking('${b.id}')" title="Löschen">✕</button></b></div>`).join('')}</div>
+      <div class="ob-actions"><button type="button" class="ob-btn secondary" onclick="kontoAddBooking(-1)">− Ausgabe</button><button type="button" class="ob-btn" onclick="kontoAddBooking(1)">+ Einzahlung</button></div>` +
+      bkList.map(b => `<div class="ko-row"><span>${new Date(b.date + 'T00:00:00').toLocaleDateString('de-DE')} · ${escapeHtml(b.label)}</span><b class="${b.amount >= 0 ? 'pos' : 'neg'}">${kFmt(b.amount)} <button class="del-btn" onclick="kontoDelBooking('${b.id}')" title="Löschen">✕</button></b></div>`).join(''))}
   </div>`;
 }
 
