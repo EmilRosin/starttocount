@@ -279,6 +279,7 @@
   .ko-tile { background:var(--toggle-bg); border-radius:14px; padding:10px 6px; display:flex; flex-direction:column; gap:4px; }
   .ko-tile span { font-size:11px; color:var(--text-dim); font-weight:600; }
   .ko-tile b { font-size:16px; }
+  .ko-tile small { font-size:10px; color:var(--text-dim); line-height:1.2; }
   .ko-tile.warn b { color:#d97706; } .ko-tile.ok b { color:var(--green); }
   .ko-seg { display:inline-flex; margin-top:16px; background:var(--toggle-bg); border-radius:99px; padding:3px; }
   .ko-seg button { border:none; background:none; font:inherit; font-size:12px; font-weight:600; color:var(--text-dim); padding:6px 14px; border-radius:99px; cursor:pointer; }
@@ -4214,7 +4215,7 @@ function renderKontoContent() {
       <div class="ko-tiles">
         <div class="ko-tile"><span>Heute verdient</span><b class="pos">+${fmtEuro(today.net)}</b></div>
         <div class="ko-tile"><span>Tageskosten</span><b class="neg">−${fmtEuro(parts.total)}</b></div>
-        <div class="ko-tile ${gapNet > 0.005 ? 'warn' : 'ok'}"><span>${gapNet > 0.005 ? 'Heute noch nötig' : 'Tag gedeckt'}</span><b>${gapNet > 0.005 ? fmtEuro(needBrutto) : '🎉'}</b></div>
+        <div class="ko-tile ${gapNet > 0.005 ? 'warn' : 'ok'}"><span>${gapNet > 0.005 ? 'Umsatz noch nötig' : 'Tag gedeckt'}</span><b>${gapNet > 0.005 ? fmtEuro(needBrutto) : '🎉'}</b>${gapNet > 0.005 ? '<small>= ' + fmtEuro(gapNet) + ' netto nach Steuern</small>' : ''}</div>
       </div>
       <div class="ko-seg" title="Wann zählt dein Verdienst?"><button type="button" class="${modus === 'geschrieben' ? 'on' : ''}" onclick="kontoModus('geschrieben')">Sobald geschrieben</button><button type="button" class="${modus === 'ausgezahlt' ? 'on' : ''}" onclick="kontoModus('ausgezahlt')">Erst bei Auszahlung</button></div>
     </div>
