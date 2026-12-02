@@ -4215,7 +4215,7 @@ function renderKontoContent() {
       <div class="ko-bal">${kFmt(bal)}</div>
       <div class="ko-status">${bal >= 0 ? (parts.total > 0 ? '✅ Im Plus · reicht ' + runway + ' Arbeitstage ohne Umsatz' : 'Trage deine Kosten ein') : '⚠️ Im Minus – hol dir das Konto zurück ins Plus'}</div>
       <div class="ko-tiles">
-        <div class="ko-tile"><span>Heute verdient</span><b class="pos">+${fmtEuro(today.net)}</b></div>
+        <div class="ko-tile"><span>Heute netto verdient</span><b class="pos">+${fmtEuro(today.net)}</b>${(data[todayKey()] && dayTotal(data[todayKey()]) > 0 && modus === 'geschrieben') ? '<small>von ' + fmtEuro(dayTotal(data[todayKey()])) + ' Umsatz</small>' : ''}</div>
         <div class="ko-tile"><span>Tageskosten</span><b class="neg">−${fmtEuro(parts.total)}</b></div>
         <div class="ko-tile ${gapNet > 0.005 ? 'warn' : 'ok'}"><span>${gapNet > 0.005 ? 'Umsatz noch nötig' : 'Tag gedeckt'}</span><b>${gapNet > 0.005 ? fmtEuro(needBrutto) : '🎉'}</b>${gapNet > 0.005 ? '<small>= ' + fmtEuro(gapNet) + ' netto nach Steuern</small>' : ''}</div>
       </div>
