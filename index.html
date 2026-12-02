@@ -4061,8 +4061,9 @@ function kontoCfg() {
 function kontoDefaults() {
   return { start: todayKey(), startSaldo: '0', fixMonat: settings.fixkosten ? String(Math.round(settings.fixkosten * 2)) : '', items: [{ n: 'Sprit', a: '' }, { n: 'Essen', a: '' }, { n: 'Getränke', a: '' }], arbeitstage: '220', reserveMonate: '6', minZiel: '', modus: 'geschrieben', buchungen: [] };
 }
+const KONTO_WERKTAGE = 260; // 52 Wochen × 5 Arbeitstage
 function kontoDailyParts(c) {
-  const fix = (parseNum(c.fixMonat) || 0) * 12 / 365;
+  const fix = (parseNum(c.fixMonat) || 0) * 12 / KONTO_WERKTAGE;  // nur Mo–Fr
   const items = (c.items || []).map(x => ({ n: x.n, a: parseNum(x.a) || 0 }));
   const rest = items.reduce((t, x) => t + x.a, 0);
   return { fix, items, total: fix + rest };
@@ -4099,9 +4100,10 @@ function kontoRows(c) {
   for (let d = new Date(start), i = 0; d <= end && i < 3700; d.setDate(d.getDate() + 1), i++) {
     const key = todayKey(d);
     const net = payout ? (payout[key] || 0) : kontoDayNet(key), buch = bk[key] || 0;
-    const delta = net - cost + buch;
+    const wd = d.getDay(), dayCost = (wd >= 1 && wd <= 5) ? cost : 0; // Sa/So keine Kosten
+    const delta = net - dayCost + buch;
     bal += delta;
-    rows.push({ key, net, cost, buch, delta, bal, worked: payout ? net > 0 : !!data[key] && dayTotal(data[key]) !== 0 });
+    rows.push({ key, net, cost: dayCost, buch, delta, bal, worked: payout ? net > 0 : !!data[key] && dayTotal(data[key]) !== 0 });
   }
   return rows;
 }
@@ -4197,7 +4199,7 @@ function renderKontoContent() {
   const resM = Math.max(1, parseNum(c.reserveMonate) || 6);
   if (!miles.some(x => x.m === resM)) { miles.push({ m: resM, v: resM * fixM }); miles.sort((a, b) => a.m - b.m); }
   const days = Math.max(1, parseNum(c.arbeitstage) || 220);
-  const lebNet = parts.total * 365 / days, resNet = (resM * fixM) / days;
+  const lebNet = parts.total * KONTO_WERKTAGE / days, resNet = (resM * fixM) / days;
   const lebB = kontoBruttoFor(lebNet), resB = kontoBruttoFor(resNet);
   const minZ = parseNum(c.minZiel) || 0;
   const workedRows = rows.filter(r => r.worked);
@@ -4211,7 +4213,7 @@ function renderKontoContent() {
     <div class="card ko-hero ${bal >= 0 ? 'pos' : 'neg'}">
       <div class="ko-lbl">Kontostand heute</div>
       <div class="ko-bal">${kFmt(bal)}</div>
-      <div class="ko-status">${bal >= 0 ? (parts.total > 0 ? '✅ Im Plus · reicht ' + runway + ' Tage ohne Arbeit' : 'Trage deine Kosten ein') : '⚠️ Im Minus – hol dir das Konto zurück ins Plus'}</div>
+      <div class="ko-status">${bal >= 0 ? (parts.total > 0 ? '✅ Im Plus · reicht ' + runway + ' Arbeitstage ohne Umsatz' : 'Trage deine Kosten ein') : '⚠️ Im Minus – hol dir das Konto zurück ins Plus'}</div>
       <div class="ko-tiles">
         <div class="ko-tile"><span>Heute verdient</span><b class="pos">+${fmtEuro(today.net)}</b></div>
         <div class="ko-tile"><span>Tageskosten</span><b class="neg">−${fmtEuro(parts.total)}</b></div>
@@ -4231,8 +4233,8 @@ function renderKontoContent() {
       kontoChartSvg(rows) + `<div class="ko-table"><div class="ko-th"><span>Tag</span><span>Verdient</span><span>Kosten</span><span>Konto</span></div>` +
       last14.map(r => `<div class="ko-tr ${r.worked ? '' : 'off'}"><span>${new Date(r.key + 'T00:00:00').toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit' })}</span><span class="pos">${r.net > 0.005 ? '+' + fmtEuro(r.net) : '–'}${r.buch ? ' ' + kFmt(r.buch) : ''}</span><span class="neg">−${fmtEuro(r.cost)}</span><b class="${r.bal >= 0 ? 'pos' : 'neg'}">${kFmt(r.bal)}</b></div>`).join('') + '</div>')}
     ${kontoAcc('kosten', '🏠', 'Meine Tageskosten', fmtEuro(parts.total) + ' pro Tag',
-      row('Fixkosten (' + fmtEuro(parseNum(c.fixMonat) || 0) + ' ÷ Tage im Jahr)', fmtEuro(parts.fix)) + parts.items.map(x => row(escapeHtml(x.n), fmtEuro(x.a))).join('') +
-      row('Gesamt pro Tag', fmtEuro(parts.total), 'sum') + row('Woche · Monat · Jahr', fmtEuro(parts.total * 7) + ' · ' + fmtEuro(parts.total * 365 / 12) + ' · ' + fmtEuro(parts.total * 365), 'dim') +
+      row('Fixkosten (' + fmtEuro(parseNum(c.fixMonat) || 0) + ' × 12 ÷ 260 Arbeitstage Mo–Fr)', fmtEuro(parts.fix)) + parts.items.map(x => row(escapeHtml(x.n), fmtEuro(x.a))).join('') +
+      row('Gesamt pro Tag', fmtEuro(parts.total), 'sum') + row('Woche · Monat · Jahr', fmtEuro(parts.total * 5) + ' · ' + fmtEuro(parts.total * KONTO_WERKTAGE / 12) + ' · ' + fmtEuro(parts.total * KONTO_WERKTAGE), 'dim') +
       '<button type="button" class="tm-btn" onclick="kontoSetup()">Einstellungen ändern</button>')}
     ${kontoAcc('buchen', '➕', 'Einzahlung / Ausgabe buchen', bkList.length ? bkList.length + ' Buchung' + (bkList.length > 1 ? 'en' : '') : 'optional',
       `<p class="ko-sub">Für Sonderfälle: Bonus, Sondereinnahme oder große Ausgabe, die nicht in den Tageskosten steckt.</p>
